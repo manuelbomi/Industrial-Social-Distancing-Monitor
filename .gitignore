@@ -1,0 +1,21 @@
+# Secrets and site-specific configuration -- never commit these.
+.env
+
+# Site-specific camera calibration -- unique per physical camera install,
+# should not be copied between deployments.
+calibration/calibration.json
+
+# Large model files -- fetched by download_models.py, not versioned here.
+models/*.weights
+models/*.cfg
+models/coco.names
+
+# Runtime output.
+snapshots/*.jpg
+benchmark_results.csv
+
+# Python housekeeping.
+__pycache__/
+*.pyc
+.venv/
+venv/

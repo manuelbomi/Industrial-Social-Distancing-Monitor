@@ -1,0 +1,9 @@
+opencv-python>=4.5
+numpy
+python-dotenv
+
+# NOT included above -- install only the one matching your board, from its
+# vendor-provided image/repo rather than generic pip, since these bind to
+# platform-specific system libraries:
+#   Raspberry Pi : RPi.GPIO, picamera2 (preinstalled on Raspberry Pi OS)
+#   Jetson boards: Jetson.GPIO (preinstalled with JetPack)

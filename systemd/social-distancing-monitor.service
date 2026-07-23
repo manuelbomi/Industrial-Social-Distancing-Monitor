@@ -1,0 +1,42 @@
+# systemd unit for unattended, auto-restarting, boot-time-launched operation
+# on an edge device (Raspberry Pi OS or Jetson Linux / L4T, both use systemd).
+#
+# Install:
+#   sudo cp systemd/social-distancing-monitor.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now social-distancing-monitor
+#
+# View logs (journald captures every print() from main.py automatically --
+# no separate logging setup needed):
+#   journalctl -u social-distancing-monitor -f
+#
+# EDIT THE PATHS BELOW to match your actual install location and username
+# before enabling this unit.
+
+[Unit]
+Description=COVID-19 Social Distancing Monitor
+# Wait for the network before starting: alerting (SMTP) needs it, and on
+# some boards the USB/CSI camera driver also isn't ready until slightly
+# after basic boot targets are reached.
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/Covid_19_social_distancing_solution
+# HEADLESS=1 is required here: a systemd service has no attached display,
+# so cv2.imshow()/waitKey() in main.py would error without it.
+Environment=HEADLESS=1
+EnvironmentFile=/home/pi/Covid_19_social_distancing_solution/.env
+ExecStart=/usr/bin/python3 /home/pi/Covid_19_social_distancing_solution/main.py
+
+# Auto-restart policy: if the process crashes (camera disconnect, an
+# unhandled exception, an OOM kill) it restarts automatically after a short
+# delay rather than leaving the site permanently unmonitored until someone
+# notices and restarts it by hand.
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
