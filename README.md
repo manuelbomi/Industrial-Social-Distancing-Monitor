@@ -521,5 +521,4 @@ class and the violation rule typically need to change.
 
 ## License
 
-Add your preferred license (e.g. MIT, Apache-2.0) here before publishing
-this repository publicly.
+MIT
