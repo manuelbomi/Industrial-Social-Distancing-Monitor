@@ -18,7 +18,7 @@ so you can benchmark real hardware before committing to a fleet-wide SKU.
 
 
 #### Video of a beta version of this project is available on the project's Google Drive here:
-https://drive.google.com/drive/home?dmr=1&ec=wgc-drive-%5Bmodule%5D-goto
+https://drive.google.com/file/d/1BPpeSBEaW_udq0PmJhfh6bF2m9AIG0KV/view
 
 ## Table of contents
 
@@ -524,7 +524,7 @@ class and the violation rule typically need to change.
 
 
 Video of a beta version of this project is available on the project's Google Drive here:
-https://drive.google.com/drive/home?dmr=1&ec=wgc-drive-%5Bmodule%5D-goto
+https://drive.google.com/file/d/1BPpeSBEaW_udq0PmJhfh6bF2m9AIG0KV/view
 
 ---
 
