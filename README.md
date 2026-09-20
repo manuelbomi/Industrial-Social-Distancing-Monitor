@@ -15,6 +15,11 @@ so you can benchmark real hardware before committing to a fleet-wide SKU.
 > performance; see `Covid 19 Social Distancing using YOLO v3.avi` in this
 > repo for the original demo recording.
 
+
+
+#### Video of a beta version of this project is available on the project's Google Drive here:
+https://drive.google.com/drive/home?dmr=1&ec=wgc-drive-%5Bmodule%5D-goto
+
 ## Table of contents
 
 1. [System architecture](#system-architecture)
@@ -516,6 +521,10 @@ class and the violation rule typically need to change.
   fields of view) for large open floor plans.
 - Upgrade path to a newer detector (YOLOv8/v9, RT-DETR) on higher-TOPS
   Jetson SKUs, once accuracy/throughput needs outgrow YOLOv3.
+
+
+Video of a beta version of this project is available on the project's Google Drive here:
+https://drive.google.com/drive/home?dmr=1&ec=wgc-drive-%5Bmodule%5D-goto
 
 ---
 
